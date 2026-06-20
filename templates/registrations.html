@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Registrations | Event Registration{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1">{{ event.name }}</h1>
+        <p class="text-secondary mb-0">Active registrations for {{ event.event_date.strftime('%Y-%m-%d %H:%M') }}</p>
+    </div>
+    <a class="btn btn-outline-primary" href="/">Back to Dashboard</a>
+</div>
+
+{% if success_message %}
+<div class="alert alert-success">{{ success_message }}</div>
+{% endif %}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="px-4 py-3">User Name</th>
+                        <th class="px-4 py-3">Registration Date</th>
+                        <th class="px-4 py-3">Status</th>
+                        <th class="px-4 py-3 text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for registration in registrations %}
+                    <tr>
+                        <td class="px-4 py-3">{{ registration.user_name }}</td>
+                        <td class="px-4 py-3">{{ registration.registered_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td class="px-4 py-3"><span class="badge text-bg-success">{{ registration.status }}</span></td>
+                        <td class="px-4 py-3 text-end">
+                            <form method="post" action="/events/{{ event.id }}/registrations/{{ registration.id }}/cancel">
+                                <button class="btn btn-sm btn-outline-danger" type="submit">Cancel Registration</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td class="px-4 py-5 text-center text-secondary" colspan="4">No active registrations for this event yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

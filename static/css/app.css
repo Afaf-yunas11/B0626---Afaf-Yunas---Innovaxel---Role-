@@ -1,0 +1,25 @@
+:root {
+    --app-accent: #1d4ed8;
+    --app-surface: #ffffff;
+    --app-muted: #64748b;
+}
+
+body {
+    background:
+        radial-gradient(circle at top left, rgba(29, 78, 216, 0.08), transparent 30%),
+        linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+}
+
+.navbar-brand {
+    letter-spacing: 0.02em;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+}
+
+.border-dashed {
+    border: 2px dashed #cbd5e1;
+}
+

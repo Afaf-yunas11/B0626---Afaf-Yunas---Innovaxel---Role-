@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Register | Event Registration{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4 p-lg-5">
+                <h1 class="h3 mb-2">Register For An Event</h1>
+                <p class="text-secondary mb-4">Module 2 adds user registration with duplicate and capacity checks.</p>
+
+                {% if errors %}
+                <div class="alert alert-danger">
+                    <ul class="mb-0 ps-3">
+                        {% for error in errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                <form method="post" action="/register" class="row g-3">
+                    <div class="col-12">
+                        <label for="user_name" class="form-label">User Name</label>
+                        <input
+                            id="user_name"
+                            name="user_name"
+                            type="text"
+                            class="form-control"
+                            value="{{ form_data.get('user_name', '') }}"
+                            required
+                            minlength="2"
+                        >
+                    </div>
+                    <div class="col-12">
+                        <label for="event_id" class="form-label">Event</label>
+                        <select id="event_id" name="event_id" class="form-select" required>
+                            <option value="">Choose an event</option>
+                            {% for event in events %}
+                            <option
+                                value="{{ event.id }}"
+                                {% if form_data.get('event_id')|string == event.id|string %}selected{% endif %}
+                            >
+                                {{ event.name }} - {{ event.event_date.strftime('%Y-%m-%d %H:%M') }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-12 d-grid d-sm-flex justify-content-sm-end">
+                        <button class="btn btn-primary px-4" type="submit">Register</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
